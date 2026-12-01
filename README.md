@@ -193,11 +193,13 @@ trainee-2026-mare-viva-site/
 
 Projeto desenvolvido por três integrantes do Trainee Geral de Projetos 2026 da SofTeam.
 
-| Integrante | Responsabilidades |
-|---|---|
-|Pedro Grilherme| Gerente de Projeto, Product Owner e responsável pelo planejamento, acompanhamento das Sprints e comunicação com o cliente. |
-|Silas Santos| Scrum Master, Desenvolvedor Backend e DevOps, responsável pela API, banco de dados, autenticação e infraestrutura. |
-|Rodrigo França | Desenvolvedor Fullstack, responsável pelo frontend, UI/UX, integração com a API e testes de qualidade (QA). |
+| Integrante |Papel Scrum| Responsabilidades |
+|---|---|---|
+|Pedro Guilherme| Product Owner| Representante do cliente/ Desenvolvedor Frontend e UI/UX|
+|Silas Santos| Scrum Master| Gerente de Projeto, QA e Desenvolvedor Fullstack|
+|Rodrigo França|Developer |Desenvolvedor Backend (.NET) e DevOps|
+
+
 
 A equipe trabalha de forma colaborativa, com responsabilidades compartilhadas e revisões entre os integrantes, seguindo a metodologia Scrum.
 A distribuição nominal dos integrantes e das responsabilidades deverá ser atualizada conforme a composição definitiva da equipe.
