@@ -1,0 +1,127 @@
+@startuml
+hide circle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam backgroundColor white
+skinparam defaultFontName Poppins
+skinparam class {
+  BackgroundColor #E6F1FA
+  BorderColor #1170B8
+  HeaderBackgroundColor #1170B8
+}
+title Modelo Entidade-Relacionamento – Instituto Maré Viva (PostgreSQL)
+
+entity "usuario" as usuario {
+  * id : uuid <<PK>>
+  --
+  * nome : varchar(120)
+  * email : varchar(160) <<unique>>
+  * senha_hash : varchar(255)
+  * ativo : boolean
+  ultimo_login_em : timestamptz
+  * criado_em : timestamptz
+  excluido_em : timestamptz
+}
+
+entity "publicacao" as publicacao {
+  * id : uuid <<PK>>
+  --
+  * tipo : enum(NOTICIA, EVENTO)
+  * titulo : varchar(180)
+  * slug : varchar(200) <<unique>>
+  * resumo : varchar(300)
+  * conteudo_html : text (sanitizado)
+  imagem_capa_url : varchar(300)
+  * status : enum(RASCUNHO, PUBLICADA, DESPUBLICADA)
+  evento_inicio : timestamptz
+  evento_local : varchar(200)
+  link_inscricao : varchar(300)
+  publicado_em : timestamptz
+  * criado_por : uuid <<FK>>
+  * atualizado_por : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+  excluido_em : timestamptz
+}
+
+entity "inscricao_voluntario" as inscricao {
+  * id : uuid <<PK>>
+  --
+  * nome : varchar(120)
+  * email : varchar(160)
+  * telefone : varchar(20)
+  * bairro_cidade : varchar(120)
+  * maior_de_idade : boolean
+  responsavel_nome : varchar(120)
+  responsavel_contato : varchar(160)
+  disponibilidade : varchar(200)
+  mensagem : text
+  * status : enum(NOVA, EM_CONTATO, ATIVA, ARQUIVADA)
+  * consentimento_em : timestamptz
+  * versao_politica : varchar(20)
+  alterado_por : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+  anonimizado_em : timestamptz
+  excluido_em : timestamptz
+}
+
+entity "area_interesse" as area {
+  * id : smallint <<PK>>
+  --
+  * nome : varchar(80) <<unique>>
+  * ativa : boolean
+}
+
+entity "inscricao_area" as insc_area {
+  * inscricao_id : uuid <<PK, FK>>
+  * area_id : smallint <<PK, FK>>
+}
+
+entity "postagem_instagram" as postagem {
+  * id : uuid <<PK>>
+  --
+  * ig_media_id : varchar(40) <<unique>>
+  legenda : text
+  * imagem_url : varchar(500)
+  * permalink : varchar(300)
+  * publicada_em : timestamptz
+  * atualizada_em : timestamptz
+}
+
+entity "token_instagram" as token {
+  * id : smallint <<PK>>
+  --
+  * token_cifrado : text
+  * expira_em : timestamptz
+  renovado_em : timestamptz
+  * situacao : enum(VALIDO, EXPIRANDO, FALHA)
+}
+
+entity "email_pendente" as email {
+  * id : uuid <<PK>>
+  --
+  * destinatario : varchar(160)
+  * assunto : varchar(200)
+  * corpo : text
+  * tentativas : smallint
+  * situacao : enum(PENDENTE, ENVIADO, FALHA)
+  * criado_em : timestamptz
+  enviado_em : timestamptz
+}
+
+usuario ||--o{ publicacao : "cria / atualiza"
+usuario |o--o{ inscricao : "altera status"
+inscricao ||--o{ insc_area
+area ||--o{ insc_area
+
+note right of postagem
+  Cache das 6 últimas postagens
+  (atualizado a cada 1 h).
+  Token fica no servidor (RNF05).
+end note
+note bottom of email
+  Fila de reenvio: falha no e-mail
+  não impede gravar a inscrição (RNF08).
+end note
+@enduml

@@ -1,0 +1,65 @@
+@startwbs
+<style>
+wbsDiagram {
+  node { BackgroundColor #E6F1FA
+         LineColor #1170B8
+         FontSize 11 }
+  :depth(0) { BackgroundColor #1C56A5
+              FontColor white
+              FontSize 13 }
+  :depth(1) { BackgroundColor #1170B8
+              FontColor white }
+}
+</style>
+title EAP – Site Institucional e Painel de Conteúdo do Instituto Maré Viva
+
+* Projeto Maré Viva
+** 1. Gestão do projeto
+*** 1.1 Kickoff e alinhamento com o cliente
+*** 1.2 Planejamento de sprints e backlog (GitHub)
+*** 1.3 Cerimônias Scrum (Planning, Daily, Review, Retro)
+*** 1.4 Gestão de riscos e escopo
+*** 1.5 Comunicação e aceite das fases
+** 2. Fundação técnica (Sprint 1)
+*** 2.1 Projeto base, lint, testes e CI
+*** 2.2 VPS, domínio, HTTPS e deploy
+*** 2.3 Backup diário e restauração testada
+** 3. Fase 1 – Site público
+*** 3.1 Landing page (M1)
+**** Layout base, menu e rodapé
+**** Hero, Quem somos, Projetos e Números
+**** Galeria com lightbox
+**** Patrocine e Política de Privacidade
+*** 3.2 Voluntariado (M2)
+**** Formulário (frontend)
+**** API de inscrição e e-mail à equipe
+*** 3.3 Doações (M3)
+**** Seção Doe com PIX e QR Code
+*** 3.4 Contato e Instagram (M4)
+**** Botão flutuante de WhatsApp
+**** Integração com a API da Meta (cache e token)
+**** Seção Instagram no site
+*** 3.5 SEO, desempenho e acessibilidade
+*** 3.6 Homologação e go-live da Fase 1
+** 4. Fase 2 – Painel de conteúdo
+*** 4.1 Acesso ao painel (M5)
+**** Login, logout e sessão
+**** Recuperação de senha
+**** Layout do painel e proteção de rotas
+*** 4.2 Notícias e Eventos (M6)
+**** Modelo de dados e API de publicações
+**** Upload de imagens com compressão
+**** Lista, filtros e editor visual
+**** Seção dinâmica e listagem pública
+**** Detalhe com URL amigável e Open Graph
+**** Compartilhamento
+*** 4.3 Gestão de inscrições (M2)
+**** Lista, filtros e status
+**** Exportação CSV
+**** E-mail de confirmação ao voluntário
+** 5. Qualidade e entrega final
+*** 5.1 Teste de carga e revisão de segurança
+*** 5.2 Guia rápido e repasse remoto
+*** 5.3 Homologação final e aceite
+*** 5.4 Transferência de código e início da garantia
+@endwbs

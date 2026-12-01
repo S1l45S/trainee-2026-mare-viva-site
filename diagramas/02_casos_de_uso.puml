@@ -1,0 +1,101 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Poppins
+skinparam actor {
+  BackgroundColor #E6F1FA
+  BorderColor #1170B8
+}
+skinparam usecase {
+  BackgroundColor #E6F1FA
+  BorderColor #1170B8
+}
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor #1C56A5
+}
+title Diagrama de Casos de Uso – Instituto Maré Viva
+
+actor "Visitante" as VIS
+actor "Voluntário interessado" as VOL
+actor "Doador / Patrocinador" as DOA
+actor "Equipe do Instituto" as EQP
+actor "Instagram (API Meta)" as IG <<sistema>>
+actor "WhatsApp" as WA <<sistema>>
+actor "Serviço de e-mail" as MAIL <<sistema>>
+
+VOL --|> VIS
+DOA --|> VIS
+
+rectangle "Site público (Fase 1 e Fase 2)" {
+  usecase "UC01 Conhecer o Instituto\n(missão, projetos, números, galeria)" as UC01
+  usecase "UC02 Ver últimas postagens\ndo Instagram" as UC02
+  usecase "UC03 Falar pelo WhatsApp" as UC03
+  usecase "UC04 Ver formas de apoio\n(Patrocine)" as UC04
+  usecase "UC05 Doar por PIX\n(chave e QR Code)" as UC05
+  usecase "UC06 Inscrever-se como voluntário" as UC06
+  usecase "UC07 Ver próximos mutirões\ne notícias" as UC07
+  usecase "UC08 Ler notícia ou evento" as UC08
+  usecase "UC09 Compartilhar publicação" as UC09
+  usecase "Validar formulário e\nconsentimento (LGPD)" as UCV
+}
+
+rectangle "Painel da equipe (Fase 2)" {
+  usecase "UC10 Entrar no painel" as UC10
+  usecase "UC11 Recuperar senha" as UC11
+  usecase "UC12 Publicar notícia ou evento" as UC12
+  usecase "UC13 Gerenciar publicações\n(editar, despublicar, excluir)" as UC13
+  usecase "UC14 Enviar imagem" as UC14
+  usecase "UC15 Acompanhar inscrições\nde voluntários" as UC15
+  usecase "UC16 Exportar inscrições (CSV)" as UC16
+}
+
+rectangle "Rotinas automáticas" {
+  usecase "UC17 Atualizar feed e renovar\ntoken do Instagram" as UC17
+}
+
+VIS --> UC01
+VIS --> UC02
+VIS --> UC03
+VIS --> UC07
+VIS --> UC08
+VIS --> UC09
+DOA --> UC04
+DOA --> UC05
+VOL --> UC06
+
+UC06 .> UCV : <<include>>
+UC03 --> WA
+UC02 <-- IG
+UC17 --> IG
+UC06 --> MAIL
+UC11 --> MAIL
+UC17 --> MAIL
+
+EQP --> UC10
+EQP --> UC12
+EQP --> UC13
+EQP --> UC15
+UC11 .> UC10 : <<extend>>
+UC12 .> UC14 : <<include>>
+UC16 .> UC15 : <<extend>>
+
+note right of UC05
+  RN01: só exibe chave e QR Code;
+  não processa pagamento.
+end note
+note right of UC06
+  RN02/RN04: menor informa o responsável;
+  sem consentimento não há envio.
+  Avisa a equipe e confirma ao voluntário.
+end note
+note left of UC10
+  UC12 a UC16 só podem ser
+  executados após o login (UC10).
+end note
+note right of UC17
+  Alerta por e-mail se a renovação
+  do token falhar (RF16).
+end note
+@enduml
